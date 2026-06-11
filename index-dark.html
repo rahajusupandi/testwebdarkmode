@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Nama Anda — Portofolio Pendidik</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0f19;
+  --bg2:#111827;
+  --card:#161d2e;
+  --border:#1e2d45;
+  --primary:#3b82f6;
+  --accent:#60a5fa;
+  --glow:rgba(59,130,246,.25);
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --faint:#475569;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:9px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 6%;height:68px;
+  background:rgba(11,15,25,.85);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border)}
+.logo{font-family:'Playfair Display',serif;font-size:1.35rem;
+  color:var(--text);text-decoration:none;letter-spacing:.5px}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.88rem;
+  font-weight:500;letter-spacing:.3px;transition:color .2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{background:var(--primary);color:#fff;padding:9px 20px;
+  border-radius:8px;font-size:.85rem;font-weight:600;text-decoration:none;
+  transition:opacity .2s;border:none;cursor:pointer}
+.nav-cta:hover{opacity:.85}
+.hamburger{display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;
+  padding:0 6%;position:relative;overflow:hidden}
+.hero-blob{position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,.12) 0%,transparent 70%);
+  top:-100px;right:-100px;pointer-events:none}
+.hero-blob2{position:absolute;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(96,165,250,.07) 0%,transparent 70%);
+  bottom:-50px;left:10%;pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;
+  display:flex;align-items:center;gap:80px;padding-top:68px}
+.hero-text{flex:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);
+  color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.8px;
+  text-transform:uppercase;padding:6px 14px;border-radius:50px;margin-bottom:24px}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero-text h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,3.8rem);
+  line-height:1.15;margin-bottom:20px;color:var(--text)}
+.hero-text h1 em{color:var(--accent);font-style:italic}
+.hero-text p{font-size:1rem;color:var(--muted);line-height:1.8;
+  max-width:520px;margin-bottom:36px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--primary);color:#fff;padding:12px 26px;
+  border-radius:10px;font-size:.9rem;font-weight:600;text-decoration:none;
+  transition:all .2s;border:none;cursor:pointer}
+.btn-primary:hover{background:#2563eb;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text);padding:12px 26px;
+  border-radius:10px;font-size:.9rem;font-weight:600;text-decoration:none;
+  border:1px solid var(--border);transition:all .2s;cursor:pointer}
+.btn-outline:hover{border-color:var(--primary);color:var(--accent);transform:translateY(-2px)}
+.hero-photo{width:280px;height:280px;border-radius:50%;flex-shrink:0;
+  border:3px solid var(--border);
+  box-shadow:0 0 0 8px rgba(59,130,246,.08),0 0 60px rgba(59,130,246,.15);
+  background:var(--card);display:flex;align-items:center;
+  justify-content:center;font-size:6rem;overflow:hidden;position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-stats{display:flex;gap:32px;margin-top:40px}
+.stat{text-align:center}
+.stat-num{font-size:1.6rem;font-weight:800;color:var(--text);display:block}
+.stat-label{font-size:.75rem;color:var(--muted);letter-spacing:.5px}
+
+/* ── SECTION SHARED ── */
+section{padding:96px 6%}
+.section-inner{max-width:1100px;margin:0 auto}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--primary);margin-bottom:10px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);
+  color:var(--text);margin-bottom:14px}
+.section-desc{color:var(--muted);font-size:.95rem;line-height:1.8;max-width:560px}
+.divider-line{width:40px;height:3px;background:var(--primary);
+  border-radius:2px;margin:20px 0 48px}
+
+/* ── ABOUT ── */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-photo{width:100%;aspect-ratio:1;border-radius:20px;
+  background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:5rem;overflow:hidden}
+.about-photo img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.skill-list{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.skill-item{display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:14px 18px;
+  transition:border-color .2s,transform .2s}
+.skill-item:hover{border-color:var(--primary);transform:translateX(4px)}
+.skill-num{width:28px;height:28px;border-radius:8px;background:rgba(59,130,246,.15);
+  color:var(--accent);font-size:.75rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.skill-text{font-size:.88rem;color:var(--muted)}
+.skill-text strong{color:var(--text);display:block;margin-bottom:2px;font-size:.9rem}
+.about-cta{margin-top:28px;display:inline-flex;align-items:center;gap:8px;
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);
+  color:var(--accent);padding:12px 22px;border-radius:10px;
+  font-size:.88rem;font-weight:600;text-decoration:none;transition:all .2s}
+.about-cta:hover{background:rgba(59,130,246,.2);transform:translateY(-2px)}
+
+/* ── PROJECTS ── */
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.ftab{background:transparent;border:1px solid var(--border);color:var(--muted);
+  padding:8px 18px;border-radius:50px;font-size:.82rem;font-weight:600;
+  cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  transition:all .2s}
+.ftab:hover,.ftab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.project-card{background:var(--card);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;transition:all .25s;cursor:pointer}
+.project-card:hover{border-color:var(--primary);transform:translateY(-6px);
+  box-shadow:0 20px 40px rgba(59,130,246,.12)}
+.project-card.hidden{display:none}
+.proj-thumb{height:180px;background:linear-gradient(135deg,#1e2d45,#0f1929);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;overflow:hidden;position:relative}
+.proj-thumb img{width:100%;height:100%;object-fit:cover}
+.proj-tag{position:absolute;top:12px;left:12px;background:rgba(11,15,25,.8);
+  color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:.5px;
+  padding:4px 10px;border-radius:50px;border:1px solid var(--border)}
+.proj-body{padding:20px}
+.proj-title{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:8px}
+.proj-desc{font-size:.82rem;color:var(--muted);line-height:1.65;margin-bottom:16px}
+.proj-link{display:inline-flex;align-items:center;gap:6px;
+  color:var(--accent);font-size:.82rem;font-weight:600;
+  text-decoration:none;transition:gap .2s}
+.proj-link:hover{gap:10px}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
+.contact-info h3{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:12px}
+.contact-info p{font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:32px}
+.social-links{display:flex;flex-direction:column;gap:12px}
+.slink{display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:14px 18px;text-decoration:none;
+  transition:all .2s}
+.slink:hover{border-color:var(--primary);transform:translateX(4px)}
+.slink-icon{width:36px;height:36px;border-radius:9px;
+  background:rgba(59,130,246,.1);display:flex;align-items:center;
+  justify-content:center;font-size:1rem;flex-shrink:0}
+.slink-name{font-size:.88rem;font-weight:600;color:var(--text)}
+.slink-handle{font-size:.76rem;color:var(--muted)}
+.contact-form{background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:36px}
+.contact-form label{display:block;font-size:.8rem;font-weight:700;
+  color:var(--muted);letter-spacing:.5px;margin-bottom:6px;margin-top:18px;
+  text-transform:uppercase}
+.contact-form label:first-child{margin-top:0}
+.contact-form input,.contact-form textarea{width:100%;padding:12px 16px;
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;
+  color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.9rem;outline:none;transition:border-color .2s}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--primary)}
+.contact-form textarea{height:110px;resize:vertical}
+.btn-send{margin-top:22px;width:100%;background:var(--primary);color:#fff;
+  border:none;padding:13px;border-radius:10px;font-size:.9rem;font-weight:700;
+  cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  transition:background .2s}
+.btn-send:hover{background:#2563eb}
+
+/* ── FOOTER ── */
+footer{background:var(--bg);border-top:1px solid var(--border);
+  padding:28px 6%;display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer p{font-size:.82rem;color:var(--faint)}
+footer span{color:var(--primary)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:.82rem;color:var(--faint);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--accent)}
+
+
+/* ── LETTER ANIMATION ── */
+.hero-text h1{visibility:hidden}
+.hero-text h1.anim-ready{visibility:visible}
+.letter{display:inline-block;opacity:0;transform:translateY(40px) rotate(-4deg);
+  transition:opacity .4s ease,transform .4s ease}
+.letter.visible{opacity:1;transform:translateY(0) rotate(0)}
+.letter.space{display:inline}
+.letter.accent{color:var(--accent);font-style:italic}
+
+/* ── FADE ANIMATION ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner{flex-direction:column-reverse;text-align:center;gap:40px}
+  .hero-text p,.hero-btns{margin-left:auto;margin-right:auto}
+  .hero-btns{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-photo{width:200px;height:200px}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none;flex-direction:column;position:absolute;
+    top:68px;left:0;right:0;background:rgba(11,15,25,.97);
+    padding:20px 6% 28px;border-bottom:1px solid var(--border);gap:16px}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+}
+@media(max-width:600px){
+  .projects-grid{grid-template-columns:1fr}
+  section{padding:72px 5%}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="logo" href="#hero"><span>✦</span> NamaAnda</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Karya</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="CV_Anda.pdf" download class="nav-cta">Download CV</a>
+    <button class="hamburger" onclick="toggleNav()" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<section id="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">✦ Open for Collaboration</div>
+      <h1 id="heroTitle">Membentuk<br><em>Generasi Unggul</em><br>Masa Depan</h1>
+      <p>Pendidik berdedikasi yang fokus pada inovasi pembelajaran berbasis teknologi, pengembangan kurikulum, dan penelitian pendidikan di era digital.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">Lihat Karya Saya</a>
+        <a href="CV_Anda.pdf" download class="btn-outline">⬇ Download CV</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">15+</span>
+          <span class="stat-label">Tahun Mengajar</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">30+</span>
+          <span class="stat-label">Publikasi</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Siswa Dibimbing</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <!-- Ganti emoji dengan: <img src="foto-profil.jpg" alt="Nama Anda"/> -->
+      👨‍🏫
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     ABOUT
+══════════════════════════════ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow">Tentang Saya</div>
+        <h2 class="section-title">Connecting Creativity & Meaningful Learning</h2>
+        <div class="divider-line"></div>
+        <p style="color:var(--muted);font-size:.93rem;line-height:1.85;margin-bottom:16px">
+          Saya adalah seorang pendidik dengan pengalaman lebih dari 15 tahun yang berfokus pada pengembangan media pembelajaran inovatif dan penelitian pendidikan berbasis teknologi.
+        </p>
+        <p style="color:var(--muted);font-size:.93rem;line-height:1.85">
+          Aktif sebagai peneliti, reviewer jurnal internasional, dan narasumber dalam berbagai pelatihan pengembangan kompetensi guru nasional.
+        </p>
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-num">01</div>
+            <div class="skill-text">
+              <strong>Pengembangan Media Ajar</strong>
+              Modul, RPP, LKPD berbasis Kurikulum Merdeka
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-num">02</div>
+            <div class="skill-text">
+              <strong>Riset & Publikasi</strong>
+              Jurnal nasional & internasional bereputasi
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-num">03</div>
+            <div class="skill-text">
+              <strong>Teknologi Pendidikan</strong>
+              Machine Learning, Smart Sensor, AI Literacy
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-num">04</div>
+            <div class="skill-text">
+              <strong>Pelatihan Guru</strong>
+              Workshop & seminar pengembangan kompetensi
+            </div>
+          </div>
+        </div>
+        <a href="https://drive.google.com/drive/folders/LINK_DRIVE_ANDA" 
+           target="_blank" class="about-cta">
+          📁 Explore Portofolio Drive ↗
+        </a>
+      </div>
+      <div class="about-photo reveal">
+        <!-- Ganti dengan: <img src="foto-profil.jpg" alt="Nama Anda"/> -->
+        👨‍🏫
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     PROJECTS
+══════════════════════════════ -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="eyebrow">Portofolio</div>
+    <h2 class="section-title">Karya & Publikasi</h2>
+    <div class="divider-line"></div>
+    <div class="filter-tabs">
+      <button class="ftab active" onclick="filterProj('all',this)">Semua</button>
+      <button class="ftab" onclick="filterProj('jurnal',this)">Jurnal</button>
+      <button class="ftab" onclick="filterProj('modul',this)">Modul Ajar</button>
+      <button class="ftab" onclick="filterProj('workshop',this)">Workshop</button>
+      <button class="ftab" onclick="filterProj('materi',this)">Materi</button>
+    </div>
+    <div class="projects-grid" id="projGrid">
+
+      <div class="project-card reveal" data-cat="jurnal">
+        <div class="proj-thumb">
+          📄
+          <span class="proj-tag">Jurnal</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-title">Judul Jurnal / Publikasi</div>
+          <p class="proj-desc">Deskripsi singkat tentang isi jurnal, metode penelitian, dan temuan utama yang dihasilkan.</p>
+          <a href="LINK_JURNAL" target="_blank" class="proj-link">Baca Jurnal ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="modul">
+        <div class="proj-thumb">
+          📚
+          <span class="proj-tag">Modul Ajar</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-title">Modul Pembelajaran IPA Kelas X</div>
+          <p class="proj-desc">Modul berbasis Kurikulum Merdeka yang mengintegrasikan pendekatan STEM dalam pembelajaran IPA.</p>
+          <a href="LINK_MODUL" target="_blank" class="proj-link">Unduh Modul ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="workshop">
+        <div class="proj-thumb">
+          🎤
+          <span class="proj-tag">Workshop</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-title">Workshop AI untuk Pendidikan</div>
+          <p class="proj-desc">Pelatihan penggunaan kecerdasan buatan dalam desain pembelajaran untuk guru-guru se-Jawa Timur.</p>
+          <a href="#" class="proj-link">Lihat Dokumentasi ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="materi">
+        <div class="proj-thumb">
+          🔬
+          <span class="proj-tag">Materi</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-title">Bahan Ajar Fisika Dasar</div>
+          <p class="proj-desc">Kumpulan bahan ajar interaktif fisika dasar dilengkapi simulasi dan latihan soal adaptif.</p>
+          <a href="LINK_MATERI" target="_blank" class="proj-link">Akses Materi ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="jurnal">
+        <div class="proj-thumb">
+          🧪
+          <span class="proj-tag">Jurnal</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-title">Judul Jurnal Kedua</div>
+          <p class="proj-desc">Deskripsi penelitian kedua tentang pengembangan media pembelajaran berbasis teknologi AI.</p>
+          <a href="LINK_JURNAL2" target="_blank" class="proj-link">Baca Jurnal ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="modul">
+        <div class="proj-thumb">
+          💡
+          <span class="proj-tag">Modul Ajar</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-title">Panduan Praktikum Sains</div>
+          <p class="proj-desc">Panduan 12 percobaan sains lengkap untuk mendukung pembelajaran berbasis inkuiri dan eksperimen.</p>
+          <a href="LINK_PANDUAN" target="_blank" class="proj-link">Unduh Panduan ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     CONTACT
+══════════════════════════════ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="eyebrow">Kontak</div>
+    <h2 class="section-title">Mari Terhubung</h2>
+    <div class="divider-line"></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Siap Berkolaborasi!</h3>
+        <p>Jangan ragu menghubungi saya untuk kolaborasi penelitian, undangan narasumber, atau diskusi seputar inovasi pendidikan.</p>
+        <div class="social-links">
+          <a href="https://github.com/USERNAME" target="_blank" class="slink">
+            <div class="slink-icon">🐱</div>
+            <div><div class="slink-name">GitHub</div>
+            <div class="slink-handle">github.com/USERNAME</div></div>
+          </a>
+          <a href="https://instagram.com/USERNAME" target="_blank" class="slink">
+            <div class="slink-icon">📸</div>
+            <div><div class="slink-name">Instagram</div>
+            <div class="slink-handle">@username</div></div>
+          </a>
+          <a href="https://wa.me/628123456789" target="_blank" class="slink">
+            <div class="slink-icon">💬</div>
+            <div><div class="slink-name">WhatsApp</div>
+            <div class="slink-handle">+62 812-3456-789</div></div>
+          </a>
+          <a href="mailto:email@anda.com" class="slink">
+            <div class="slink-icon">📧</div>
+            <div><div class="slink-name">Email</div>
+            <div class="slink-handle">email@anda.com</div></div>
+          </a>
+          <a href="https://scholar.google.com" target="_blank" class="slink">
+            <div class="slink-icon">🎓</div>
+            <div><div class="slink-name">Google Scholar</div>
+            <div class="slink-handle">Lihat Publikasi</div></div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <form action="https://formspree.io/f/KODE_FORMSPREE" method="POST">
+          <label>Nama Lengkap</label>
+          <input type="text" name="nama" placeholder="Nama Anda" required/>
+          <label>Email</label>
+          <input type="email" name="email" placeholder="email@contoh.com" required/>
+          <label>Keperluan</label>
+          <input type="text" name="keperluan" placeholder="Kolaborasi penelitian, narasumber, dll"/>
+          <label>Pesan</label>
+          <textarea name="pesan" placeholder="Tulis pesan Anda..."></textarea>
+          <button type="submit" class="btn-send">Kirim Pesan ✦</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2025 <span>Nama Anda</span> · Pendidik & Peneliti</p>
+  <div class="footer-links">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Karya</a>
+    <a href="#contact">Kontak</a>
+  </div>
+</footer>
+
+<script>
+
+// ── LETTER BY LETTER ANIMATION ──
+function animateTitle() {
+  const h1 = document.getElementById('heroTitle');
+  if(!h1) return;
+
+  // Lines of text with their styling
+  const lines = [
+    { words: 'Membentuk', accent: false },
+    { words: 'Generasi Unggul', accent: true },
+    { words: 'Masa Depan', accent: false }
+  ];
+
+  h1.innerHTML = '';
+  h1.classList.add('anim-ready');
+
+  let letterIndex = 0;
+  const letters = [];
+
+  lines.forEach((line, li) => {
+    const chars = line.words.split('');
+    chars.forEach((ch, ci) => {
+      if(ch === ' ') {
+        h1.appendChild(document.createTextNode(' '));
+      } else {
+        const span = document.createElement('span');
+        span.textContent = ch;
+        span.className = 'letter' + (line.accent ? ' accent' : '');
+        h1.appendChild(span);
+        letters.push(span);
+      }
+    });
+    if(li < lines.length - 1) h1.appendChild(document.createElement('br'));
+  });
+
+  // Animate each letter with delay
+  letters.forEach((span, i) => {
+    setTimeout(() => {
+      span.classList.add('visible');
+    }, 200 + i * 55);
+  });
+
+  // After title done, animate badge, p, btns, stats
+  const delay = 200 + letters.length * 55 + 100;
+  const elems = [
+    document.querySelector('.hero-badge'),
+    document.querySelector('.hero-text p'),
+    document.querySelector('.hero-btns'),
+    document.querySelector('.hero-stats')
+  ];
+  elems.forEach((el, i) => {
+    if(!el) return;
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    setTimeout(() => {
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, delay + i * 120);
+  });
+}
+
+// Run on load
+window.addEventListener('load', () => {
+  setTimeout(animateTitle, 200);
+});
+
+// ── NAV TOGGLE ──
+function toggleNav(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ── ACTIVE NAV ON SCROLL ──
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY + 100;
+  sections.forEach(s => {
+    const top = s.offsetTop, h = s.offsetHeight;
+    const link = document.querySelector(`.nav-links a[href="#${s.id}"]`);
+    if(link) link.classList.toggle('active', y >= top && y < top + h);
+  });
+});
+
+// ── FILTER PROJECTS ──
+function filterProj(cat, btn) {
+  document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card => {
+    const show = cat === 'all' || card.dataset.cat === cat;
+    card.classList.toggle('hidden', !show);
+  });
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── SMOOTH SCROLL FOR NAV LINKS ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth'});
+      document.getElementById('navLinks').classList.remove('open');
+    }
+  });
+});
+</script>
+</body>
+</html>
